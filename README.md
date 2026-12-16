@@ -1,18 +1,3 @@
----
-library_name: transformers
-license: mit
-pipeline_tag: image-text-to-text
-base_model: deepseek-ai/DeepSeek-V4.1-Flash-1017
-language:
-  - en
-  - zh
-tags:
-  - nex-n3
-  - semiconductor
-  - ic-design
-  - eda
----
-
 <p align="center">
   <img src="https://huggingface.co/nex-agi/Nex-N2.6/resolve/main/assets/nex-logo.svg" alt="Nex-AGI" width="160" />
 </p>
