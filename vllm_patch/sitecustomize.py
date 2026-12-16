@@ -1,4 +1,4 @@
-# vLLM 0.33.0 patch for Nex-N3-IC.
+# vLLM 0.33.0 patch for Nex-IC.
 # Usage: add this directory to PYTHONPATH before running `vllm serve`.
 import importlib.abc
 import importlib.util
@@ -44,7 +44,7 @@ def _patch(name, mod):
                 fp8_experts = get_current_vllm_config().quant_config.expert_dtype != "fp4"
             except Exception:
                 fp8_experts = True
-            print(f"[nex-n3-ic-patch] load_weights: fp8_experts={fp8_experts}", file=sys.stderr, flush=True)
+            print(f"[nex-ic-patch] load_weights: fp8_experts={fp8_experts}", file=sys.stderr, flush=True)
 
             def _conv(it):
                 n = 0
@@ -53,10 +53,10 @@ def _patch(name, mod):
                             and w.dtype == torch.float8_e8m0fnu):
                         w = w.to(torch.float32); n += 1
                     yield name, w
-                print(f"[nex-n3-ic-patch] converted {n} expert E8M0 scale tensors to float32", file=sys.stderr, flush=True)
+                print(f"[nex-ic-patch] converted {n} expert E8M0 scale tensors to float32", file=sys.stderr, flush=True)
             return _orig_load(self, _conv(weights))
         mod.DeepseekV4Model.load_weights = load_weights
-    print(f"[nex-n3-ic-patch] patched {name}", file=sys.stderr, flush=True)
+    print(f"[nex-ic-patch] patched {name}", file=sys.stderr, flush=True)
 
 
 class _Loader(importlib.abc.Loader):

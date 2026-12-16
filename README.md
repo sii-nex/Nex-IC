@@ -2,26 +2,26 @@
   <img src="https://huggingface.co/nex-agi/Nex-N2.6/resolve/main/assets/nex-logo.svg" alt="Nex-AGI" width="160" />
 </p>
 
-<h1 align="center">Nex-N3-IC</h1>
+<h1 align="center">Nex-IC</h1>
 
 <p align="center">
-  💻 <a href="https://github.com/sii-nex/Nex-N3-IC">GitHub</a>&nbsp; · &nbsp;
-  🤗 <a href="https://huggingface.co/nex-agi/Nex-N3-IC">Hugging Face</a>&nbsp; · &nbsp;
-  🤖 <a href="https://modelscope.cn/models/nex-agi/Nex-N3-IC">ModelScope</a>&nbsp; · &nbsp;
+  💻 <a href="https://github.com/sii-nex/Nex-IC">GitHub</a>&nbsp; · &nbsp;
+  🤗 <a href="https://huggingface.co/nex-agi/Nex-IC">Hugging Face</a>&nbsp; · &nbsp;
+  🤖 <a href="https://modelscope.cn/models/nex-agi/Nex-IC">ModelScope</a>&nbsp; · &nbsp;
   🌐 <a href="https://nex-agi.com/">Website</a>
 </p>
 
-Nex-N3-IC is a multimodal agentic model from Nex-AGI, built on [DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) for the semiconductor industry. Engineered to drive circuit simulators and EDA tools in long-horizon workflows, it supports analog circuit design, digital design and verification, physical design, computational lithography (OPC), and chip testing.
+Nex-IC is a multimodal agentic model from Nex-AGI, built on [DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017) for the semiconductor industry. Engineered to drive circuit simulators and EDA tools in long-horizon workflows, it supports analog circuit design, digital design and verification, physical design, computational lithography (OPC), and chip testing.
 
 ## Highlights
 
-- 🔌 **Analog circuit design:** Nex-N3-IC scored 90.0 on Analog Design Bench and 53.7 on AnalogPortBench, up from 77.3 and 25.9 for the base model, DeepSeek-V4.1-Flash-1017. Its AnalogPortBench score equals the upstream-reported scores of GPT-6.1 Sol and Claude Opus 5.5.
-- 🧩 **Digital design and verification:** Nex-N3-IC scored 93.5 on HWE-Bench v1.1 and 88.1 on CVDP Verified, up from 92.6 and 86.9 for the base model.
-- 🗺️ **Physical design:** Nex-N3-IC scored 92.7 on PostEDA-Bench and 96.7 on PDAgent-Bench QA, up from 86.8 and 93.7 for the base model.
+- 🔌 **Analog circuit design:** Nex-IC scored 90.0 on Analog Design Bench and 53.7 on AnalogPortBench, up from 77.3 and 25.9 for the base model, DeepSeek-V4.1-Flash-1017. Its AnalogPortBench score equals the upstream-reported scores of GPT-6.1 Sol and Claude Opus 5.5.
+- 🧩 **Digital design and verification:** Nex-IC scored 93.5 on HWE-Bench v1.1 and 88.1 on CVDP Verified, up from 92.6 and 86.9 for the base model.
+- 🗺️ **Physical design:** Nex-IC scored 92.7 on PostEDA-Bench and 96.7 on PDAgent-Bench QA, up from 86.8 and 93.7 for the base model.
 
 ## Performance
 
-| Domain | Benchmark | [Nex-N3-IC](https://huggingface.co/nex-agi/Nex-N3-IC) | [Nex-N3-IC-Flash](https://huggingface.co/nex-agi/Nex-N3-IC-Flash) | Qwen3.8-Flash-Next | GLM-5.3 | DeepSeek-V4.1-Flash-1017 | Kimi-K3.1-Pro | GPT-6.1 Sol | Claude Opus 5.5 |
+| Domain | Benchmark | [Nex-IC](https://huggingface.co/nex-agi/Nex-IC) | [Nex-IC-Flash](https://huggingface.co/nex-agi/Nex-IC-Flash) | Qwen3.8-Flash-Next | GLM-5.3 | DeepSeek-V4.1-Flash-1017 | Kimi-K3.1-Pro | GPT-6.1 Sol | Claude Opus 5.5 |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Analog IC | Analog Design Bench<sup><a href="#benchmark-note-1">1</a></sup> | 90.0 | 81.3 | 36.0 | 32.7 | 77.3 | 88.0 | 90.0 | 97.3 |
 | Analog IC | AnalogPortBench<sup><a href="#benchmark-note-2">2</a></sup> | 53.7 | 35.2 | 18.5 | 18.5 | 25.9 | 50.0 | 53.7 | 53.7 |
@@ -44,15 +44,15 @@ Nex-N3-IC is a multimodal agentic model from Nex-AGI, built on [DeepSeek-V4.1-Fl
 The command below was tested on one node with 8 × H200 GPUs and vLLM 0.33.0. For best results, apply the patch in [`vllm_patch/`](vllm_patch/sitecustomize.py) by adding the directory to `PYTHONPATH`.
 
 ```bash
-export PYTHONPATH=/path/to/Nex-N3-IC/vllm_patch
+export PYTHONPATH=/path/to/Nex-IC/vllm_patch
 export VLLM_USE_BREAKABLE_CUDAGRAPH=0
 export VLLM_DISABLED_KERNELS=HummingFP8ScaledMMLinearKernel,MarlinFP8ScaledMMLinearKernel
 export VLLM_ENGINE_READY_TIMEOUT_S=7200
 export VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS=900
 export NCCL_CUMEM_HOST_ENABLE=0
 
-vllm serve /path/to/Nex-N3-IC \
-  --served-model-name Nex-N3-IC \
+vllm serve /path/to/Nex-IC \
+  --served-model-name Nex-IC \
   --trust-remote-code \
   --tokenizer-mode deepseek_v41 \
   --reasoning-parser deepseek_v41 \
@@ -79,17 +79,17 @@ The `--engram-config` setting keeps the Engram embedding tables in host memory a
 
 ### Reasoning effort
 
-Nex-N3-IC uses thinking mode by default. `reasoning_effort` accepts `low`, `high`, `max`, or an integer from 1 to 100. The default is `high`. Our evaluations use `max`.
+Nex-IC uses thinking mode by default. `reasoning_effort` accepts `low`, `high`, `max`, or an integer from 1 to 100. The default is `high`. Our evaluations use `max`.
 
 ## License & Citation
 
-Nex-N3-IC is released under the [MIT License](LICENSE).
+Nex-IC is released under the [MIT License](LICENSE).
 
 ```bibtex
-@misc{nex_n3_ic,
-  title        = {Nex-N3-IC},
+@misc{nex_ic,
+  title        = {Nex-IC},
   author       = {{Nex-AGI}},
   year         = {2026},
-  howpublished = {\url{https://github.com/sii-nex/Nex-N3-IC}}
+  howpublished = {\url{https://github.com/sii-nex/Nex-IC}}
 }
 ```
